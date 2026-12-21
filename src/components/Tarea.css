@@ -1,0 +1,22 @@
+.tarea {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.tarea-etiqueta {
+    position: absolute;
+    right: 100%;
+    margin-right: 32px;
+}
+
+.tarea-texto {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+}
+
+.tarea-texto.hecha {
+    text-decoration: line-through;
+}
