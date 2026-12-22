@@ -1,20 +1,22 @@
-import { useState } from 'react'                                // useState para guardar info que puede cambiar durante el uso de la applicacion.
+import { useState } from 'react' // useState guarda datos que cambian mientras se usa la app
 import ListaTareas from './components/ListaTareas'
 import './App.css'
+import Reloj from './components/Reloj'
 
 function App() {
-  // Inicialmente cuenta con 4 tareas predeterminadas y vacias.
-  const [tareas, setTareas] = useState([            //SetTareas parra actializar la informacion.
-    { id: 1, texto: '', hecha: false },             //Tasks predeterminadas.
-    { id: 2, texto: '', hecha: false },
-    { id: 3, texto: '', hecha: false },
-    { id: 4, texto: '', hecha: false },
+  // Tareas predeterminadas. setTareas sirve para actualizar la lista.
+  const [tareas, setTareas] = useState([
+    { id: 1, texto: ' be mad', hecha: true },
+    { id: 2, texto: ' cry', hecha: false },
+    { id: 3, texto: ' do the dishes', hecha: false },
+    { id: 4, texto: ' be uncomfortable ', hecha: false },
   ])
 
-  // Container del titulo 'Task List' y renderizado de la lista.
+  // Título y lista de tareas
   return (
     <div className="app">
-      <h1>Task List</h1>                                       
+      <h1>Task List</h1>
+      <Reloj />
       <ListaTareas tareas={tareas} setTareas={setTareas} />
     </div>
   )

@@ -1,0 +1,22 @@
+.lista {
+    max-width: 750px;
+    margin-left: 70px;
+    border: 2px solid gray;
+    padding: 16px;
+}
+
+.lista ul {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    list-style: none;
+    padding: 0;
+}
+.boton-agregar {
+    background-color: #e8b446;
+    color: rgb(27, 17, 83);
+    border: none;
+    border-radius: 6px;
+    padding: 6px 14px;
+    cursor: pointer;
+}
