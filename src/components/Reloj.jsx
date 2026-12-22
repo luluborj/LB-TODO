@@ -10,7 +10,12 @@ function Reloj() {
     return () => clearInterval(id)  // limpieza: se ejecuta al desmontar y detiene el timer (evita fugas y timers duplicados en StrictMode)
     }, [])
 
-    return <p className="reloj">{hora.toLocaleTimeString()}</p>
+    // return de la fecha y hora.
+    return (
+    <p className="reloj">
+    {hora.toLocaleDateString()} - {hora.toLocaleTimeString()}
+    </p>
+)
 }
 
 export default Reloj
