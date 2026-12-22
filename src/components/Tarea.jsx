@@ -1,18 +1,14 @@
 import './Tarea.css'
 
-function Tarea({ tarea, onCambiar, onEliminar, onContar }) {
+function Tarea({ tarea, onBorrar, onToggle }) {
     return (
-    <li className="tarea" onClick={onContar}>
+    <li className="tarea">
         <span className="tarea-etiqueta">task</span>
-        <input
-        type="checkbox"
-        checked={tarea.hecha}
-        onChange={(e) => onCambiar({ hecha: e.target.checked })}
-        />
+        <input type="checkbox" checked={tarea.hecha} onChange={onToggle} />
         <span className={tarea.hecha ? 'tarea-texto hecha' : 'tarea-texto'}>
         {tarea.texto}
         </span>
-        <button className="boton-borrar" onClick={onEliminar}>X</button>
+        <button className="boton-borrar" onClick={onBorrar}>Delete</button>
     </li>
     )
 }

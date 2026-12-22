@@ -5,7 +5,7 @@ function Reloj() {
 
     useEffect(() => {
     const id = setInterval(() => setHora(new Date()), 1000)
-    return () => clearInterval(id) // limpieza: detiene el timer
+    return () => clearInterval(id)                                                  // limpieza: detiene el timer
     }, [])
 
     return <p>{hora.toLocaleTimeString()}</p>
