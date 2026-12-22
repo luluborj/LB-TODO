@@ -1,0 +1,12 @@
+/* Reloj estilizado. */
+.reloj {
+    width: fit-content;
+    margin: 20px 0 24px;
+    padding: 6px 16px;
+    border: 1px solid var(--marron);
+    border-radius: 999px;
+    color: var(--dorado);
+    font-variant-numeric: tabular-nums; /* dígitos de ancho fijo. */
+    letter-spacing: 1px;
+    opacity: 1;
+}

@@ -30,6 +30,7 @@
   }
 }
 
+/* modo oscuro. */
 @media (prefers-color-scheme: dark) {
   :root {
     --text: lch(63.03% 14.19 71.18);

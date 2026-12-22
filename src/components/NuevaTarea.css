@@ -1,3 +1,34 @@
+/* Formulario para agregar tarea. */
 .nueva-tarea {
-    margin: 0 0 16px 80px;
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+/* Input que ocupa el espacio disponible de la fila. */
+.nueva-tarea input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 14px;
+    border: 1px solid var(--marron);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--texto);
+    font-size: 16px;
+}
+
+/* Botón Add */
+.boton-agregar {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: var(--dorado);
+    color: var(--fondo);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Borde dorado cdel input. */
+.nueva-tarea input:focus {
+    outline: 2px solid var(--dorado);
 }

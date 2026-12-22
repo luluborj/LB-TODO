@@ -1,32 +1,43 @@
+/* Fila de una tarea: etiqueta, checkbox, texto y botón en una misma línea */
 .tarea {
-    position: relative;
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
+/* Etiqueta task. */
 .tarea-etiqueta {
-    position: absolute;
-    right: 100%;
-    margin-right: 32px;
+    color: var(--dorado);
+    font-size: 14px;
 }
 
+/* Color del checkbox. */
+.tarea input {
+    accent-color: var(--dorado);
+}
+
+/* Caja del texto de la tarea:
+    - min-width : para q se encoja aunque el texto sea larguísimo */
 .tarea-texto {
-    border: 1px solid gray;
     flex: 1;
     min-width: 0;
-    padding: 12px;
+    padding: 10px 14px;
+    border: 1px solid var(--marron);
+    border-radius: 10px;
 }
 
+/* Tarea completada */
 .tarea-texto.hecha {
     text-decoration: line-through;
+    opacity: 0.5;
 }
 
+/* Botón para eliminar la tarea */
 .boton-borrar {
-    background-color: #7a5018;
-    color: white;
+    padding: 8px 12px;
     border: none;
-    border-radius: 6px;
-    padding: 6px 12px;
+    border-radius: 8px;
+    background: var(--marron);
+    color: white;
     cursor: pointer;
 }
