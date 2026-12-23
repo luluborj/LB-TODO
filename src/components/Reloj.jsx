@@ -1,3 +1,4 @@
+// Muestra la fecha y hora.
 import { useState, useEffect } from 'react'
 import './Reloj.css'
 
@@ -7,7 +8,7 @@ function Reloj() {
 
     useEffect(() => {
     const id = setInterval(() => setHora(new Date()), 1000)
-    return () => clearInterval(id)  // limpieza: se ejecuta al desmontar y detiene el timer (evita fugas y timers duplicados en StrictMode)
+    return () => clearInterval(id)  // cleaner.
     }, [])
 
     // return de la fecha y hora.

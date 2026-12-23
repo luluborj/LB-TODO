@@ -2,7 +2,7 @@
   --fondo: #1b1e33;   /* background principal. */
   --dorado: #d4a853;  /* títulos, etiquetas. */
   --marron: #7a4f1d;  /* bordes de boxes y fondo de botones. */
-  --texto: #d8c3a5;   /* texto. */
+  --texto: #d8c3a5; 
 }
 
 body {
@@ -24,6 +24,7 @@ body {
 .app h1 {
   margin: 0 0 4px;
   color: var(--dorado);
+  font-family: Georgia, serif;
 }
 
 /* Botones desactivados. */
@@ -32,12 +33,12 @@ button:disabled {
   cursor: not-allowed;
 }
 
+/* Mensaje de congrats.  */
 .congrats {
   margin: 0 0 20px;
   opacity: 0.7;
 }
 
-.app h1 { font-family: Georgia, serif; }
 
 .lista {
   border: none;
@@ -45,6 +46,7 @@ button:disabled {
   padding: 0;
 }
 
+/* Subrayado debajo de las tasks. */
 .tarea-texto {
   border: none;
   border-bottom: 1px solid var(--marron);
@@ -56,4 +58,65 @@ button:disabled {
 .app .reloj {
   border: none;
   padding: 0;
+}
+
+/* Enlace que se ve como botón. */
+.enlace-boton {
+  display: inline-block;
+  margin-bottom: 16px;
+  text-decoration: none;
+}
+
+/* Enlace Back. */
+.volver {
+  color: var(--dorado);
+  font-size: 14px;
+  text-decoration: none;
+}
+.volver:hover {
+  text-decoration: underline;
+}
+
+/* Página de detalle de una tarea */
+.detalle {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.detalle h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  color: var(--dorado);
+}
+.detalle input {
+  accent-color: var(--dorado);
+}
+.detalle-acciones {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.detalle-acciones .enlace-boton {
+  margin-bottom: 0;
+}
+
+/* Página 404.e */
+.no-encontrado {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 80px;
+}
+.no-encontrado h2 {
+  margin: 0;
+  font-size: 56px;
+  line-height: 1.1;
+  color: var(--dorado);
+}
+.no-encontrado p {
+  font-size: 24px;
+}
+.no-encontrado .volver {
+  font-size: 18px;
 }

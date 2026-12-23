@@ -6,7 +6,7 @@
     border: 1px solid var(--marron);
     border-radius: 999px;
     color: var(--dorado);
-    font-variant-numeric: tabular-nums; /* dígitos de ancho fijo. */
+    font-variant-numeric: tabular-nums; 
     letter-spacing: 1px;
     opacity: 1;
 }

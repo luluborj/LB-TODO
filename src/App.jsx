@@ -1,109 +1,118 @@
-// App es el true dad
-import { useState, useEffect } from 'react'
-import ListaTareas from './components/ListaTareas'
-import NuevaTarea from './components/NuevaTarea'
+// App es el dueño de las tareas y de las rutas de la app.
+import { useEffect } from 'react'
+import { Routes, Route, Outlet } from 'react-router-dom'
+import { useLocalStorage } from './hooks/useLocalStorage'
+import Lista from './pages/Lista'
+import Nueva from './pages/Nueva'
+import Detalle from './pages/Detalle'
+import Editar from './pages/Editar'
+import NoEncontrado from './pages/NoEncontrado'
 import Reloj from './components/Reloj'
 import './App.css'
+// import Agenda from './components/Agenda'       //El extra, la agenda de contactos.
 
-function App() {
-  const [tareas, setTareas] = useState([
-    { id: 1, texto: 'be mad, 01', hecha: true },
-    { id: 2, texto: 'cry, 02', hecha: false },
-    { id: 3, texto: 'do the dishes, 03', hecha: false },
-    { id: 4, texto: 'submit the task, 04', hecha: true },
-    { id: 5, texto: 'be uncomfortable, 05', hecha: false },
-    { id: 6, texto: 'just go br, 06', hecha: false },
-    { id: 7, texto: 'reset the computer, 07', hecha: false },
-  ])
+function Layout() {
+  return (
+    <main className="app">
+      <h1>Task List</h1>
+      <Reloj />
+      <Outlet />
+    </main>
+  )
+}
 
-  const pendientes = tareas.filter((t) => !t.hecha).length
+// TodoViejo = la lista de tareas. 
+// Agenda = la agenda de contactos.
+function TodoViejo() {
+  const [tareas, setTareas] = useLocalStorage('pendientes', [])
+  const [completadas, setCompletadas] = useLocalStorage('completadas', [])
 
-  // actualiza el titulo de la pestaña.
   useEffect(() => {
     document.title =
-      pendientes === 0 ? 'Congrats! No pending tasks' : `${pendientes} pending tasks`
-  }, [pendientes])
+      tareas.length === 0 ? 'Congrats! No pending tasks' : `${tareas.length} pending tasks`
+  }, [tareas.length])
 
-  function agregar(texto) {
-    setTareas((prev) => [...prev, { id: Date.now(), texto, hecha: false }])
+  function agregar(datos) {
+    setTareas((prev) => [...prev, { id: Date.now(), ...datos, hecha: false }])
   }
 
-  // borra la tarea cuando el id coincide.
   function borrar(id) {
     setTareas((prev) => prev.filter((t) => t.id !== id))
+    setCompletadas((prev) => prev.filter((t) => t.id !== id))
   }
 
-  // checkea la tarea cuyo id coincide.
+  // Mueve la tarea de una lista a la otra.
   function toggle(id) {
-    setTareas((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, hecha: !t.hecha } : t))
-    )
+    const tarea = [...tareas, ...completadas].find((t) => t.id === id)
+    const movida = { ...tarea, hecha: !tarea.hecha }
+    borrar(id)
+    if (movida.hecha) setCompletadas((prev) => [...prev, movida])
+    else setTareas((prev) => [...prev, movida])
+  }
+
+  // Busca una tarea por id en las dos listas.
+  function buscar(id) {
+    return [...tareas, ...completadas].find((t) => String(t.id) === String(id))
+  }
+
+  // Guarda los cambios de una tarea editada sin perder en qué lista está.
+  function editar(id, datos) {
+    const original = buscar(id)
+    if (!original) return
+    const cambiada = { ...original, ...datos }
+    borrar(id)
+    if (cambiada.hecha) setCompletadas((prev) => [...prev, cambiada])
+    else setTareas((prev) => [...prev, cambiada])
   }
 
   return (
-    <div className="app">
-      <h1>Task List</h1>
+    <Routes>
+      {/* Ruta sin path. */}
+      <Route element={<Layout />}>
+        <Route
+          path="/"
+          element={
+            <Lista
+              tareas={tareas}
+              completadas={completadas}
+              onBorrar={borrar}
+              onToggle={toggle}
+            />
+          }
+        />
+        <Route path="/tareas/nueva" element={<Nueva onAgregar={agregar} />} />
+        <Route
+          path="/tareas/:id"
+          element={
+            <Detalle
+              tareas={tareas}
+              completadas={completadas}
+              onToggle={toggle}
+              onBorrar={borrar}
+            />
+          }
+        />
+        <Route
+          path="/tareas/:id/editar"
+          element={
+            <Editar
+              tareas={tareas}
+              completadas={completadas}
+              onEditar={editar}
+            />
+          }
+        />
+      </Route>
 
-      <Reloj />
-
-      {/* Renderizado condicional */}
-      {pendientes === 0 && <p className="congrats">Congrats! No pending tasks. </p>}
-
-      <NuevaTarea onAgregar={agregar} />
-
-      <ListaTareas tareas={tareas} onBorrar={borrar} onToggle={toggle} />
-    </div>
+      {/* para cualquier URL que no existe */}
+      <Route path="*" element={<NoEncontrado />} />
+    </Routes>
   )
 }
 
-export default App
-
-/*
-// EJERCICIO ANTERIOR (queda comentado como referencia de práctica):
-// "Lenguaje con likes" — misma idea de estado + callbacks, pero con contadores de likes.
-import { useState, useEffect } from 'react'
-import Lenguaje from './components/Lenguaje'
-
+// 
 function App() {
-  const [lenguajes, setLenguajes] = useState([
-    { id: 1, nombre: 'Rust', likes: 0 },
-    { id: 2, nombre: 'Lua', likes: 0 },
-    { id: 3, nombre: 'Swift', likes: 0 },
-  ])
-
-  const total = lenguajes.reduce((suma, l) => suma + l.likes, 0)
-
-  useEffect(() => {
-    document.title = `${total} likes`
-  }, [total])
-
-  function darLike(id) {
-    setLenguajes((prev) =>
-      prev.map((l) => (l.id === id ? { ...l, likes: l.likes + 1 } : l))
-    )
-  }
-
-  function reiniciar() {
-    setLenguajes((prev) => prev.map((l) => ({ ...l, likes: 0 })))
-  }
-
-  return (
-    <div style={{ width: 'fit-content', margin: '0 auto', textAlign: 'left' }}>
-      <h1>Languages</h1>
-      <ul style={{ listStyle: 'none', padding: 0 }}>
-        {lenguajes.map((l) => (
-          <Lenguaje
-            key={l.id}
-            nombre={l.nombre}
-            likes={l.likes}
-            onLike={() => darLike(l.id)}
-          />
-        ))}
-      </ul>
-      <button onClick={reiniciar} style={{ backgroundColor: '#b55f2a', color: 'white' }}>Reset likes</button>
-    </div>
-  )
+  return <TodoViejo />
 }
 
 export default App
-*/

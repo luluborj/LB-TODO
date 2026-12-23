@@ -5,7 +5,7 @@
     margin-bottom: 16px;
 }
 
-/* Input que ocupa el espacio disponible de la fila. */
+/* inputs del formulario (fecha y texto) */
 .nueva-tarea input {
     flex: 1;
     min-width: 0;
@@ -28,7 +28,77 @@
     cursor: pointer;
 }
 
-/* Borde dorado cdel input. */
+/* Borde dorado del input. */
 .nueva-tarea input:focus {
     outline: 2px solid var(--dorado);
+}
+
+.nueva-tarea {
+    flex-wrap: wrap;
+}
+
+.nueva-tarea select {
+    padding: 10px;
+    border: 1px solid var(--marron);
+    border-radius: 10px;
+    background: var(--fondo);
+    color: var(--texto);
+}
+.nueva-tarea .opciones {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+}
+
+/* Caja del input.*/
+.nueva-tarea .campo-texto {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-right: 12px;
+    border: 1px solid var(--marron);
+    border-radius: 10px;
+}
+
+/* dentro de .campo-texto.*/
+.nueva-tarea .campo-texto input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 0 10px 14px;
+    border: none;
+    border-radius: 0;
+}
+
+/* El foco del input.*/
+.nueva-tarea .campo-texto:focus-within {
+    outline: 2px solid var(--dorado);
+}
+.nueva-tarea .campo-texto input:focus {
+    outline: none;
+}
+
+/* Contador de caracteres. */
+.nueva-tarea .contador {
+    flex-shrink: 0;                                    /* para q no se aplaste */
+    white-space: nowrap;
+    color: var(--texto);
+    font-size: 12px;
+    opacity: 0.55;
+    font-variant-numeric: tabular-nums;            /* ancho fijo. */
+    pointer-events: none;                        /* no intercepta clics: el clic sigue yendo al input */
+}
+
+/* Cuando el texto pasa los 100 caracteres. */
+.nueva-tarea .contador.excedido {
+    color: #e57373;
+    opacity: 1;
+}
+
+/* Mensaje de error de validación. */
+.nueva-tarea .error {
+    flex-basis: 100%;
+    color: #e57373;
+    font-size: 14px;
 }

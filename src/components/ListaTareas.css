@@ -1,4 +1,3 @@
-/* Cada sección (To do / Completed) es una tarjeta con borde, esquinas redondeadas y un fondo */
 .lista {
     padding: 16px;
     border: 1px solid var(--marron);
@@ -6,7 +5,7 @@
     background: rgba(255, 255, 255, 0.03);
 }
 
-/* La lista de tareas se muestra en columna, con separación entre filas, sin viñetas */
+/* La lista de tareas se muestra en columna. */
 .lista ul {
     display: flex;
     flex-direction: column;
@@ -28,7 +27,7 @@
     color: var(--dorado);
 }
 
-/* Mensaje que se muestra cuando una sección está vacía ("No pending tasks") */
+/* Mensaje "No pending tasks"*/
 .vacio {
     margin: 0;
     opacity: 0.6;

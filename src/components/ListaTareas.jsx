@@ -1,45 +1,37 @@
+// Organiza y muestra las tareas.
 import Tarea from './Tarea'
 import './ListaTareas.css'
 
-function ListaTareas({ tareas, onBorrar, onToggle }) {
-  const pares = tareas.filter((t) => t.id % 2 === 0)
-  const impares = tareas.filter((t) => t.id % 2 !== 0)
-  const pendientes = impares.filter((t) => !t.hecha)
-  const hechas = impares.filter((t) => t.hecha)
-
-  function mostrar(lista, mensajeVacio) {
-    if (lista.length === 0) return <p className="vacio">{mensajeVacio}</p>
-
+function ListaTareas({ tareas, completadas, onBorrar, onToggle }) {
+  function mostrar(titulo, lista) {
     return (
-      <ul>
-        {lista.map((tarea) => (
-          <Tarea
-            key={tarea.id}
-            tarea={tarea}
-            onBorrar={() => onBorrar(tarea.id)}
-            onToggle={() => onToggle(tarea.id)}
-          />
-        ))}
-      </ul>
+      <div className="lista">
+        <h2>{titulo}</h2>
+        {lista.length === 0 ? (
+          <p className="vacio">No tasks</p>
+        ) : (
+          <ul>
+            {lista.map((tarea) => (
+              <Tarea
+                key={tarea.id}
+                tarea={tarea}
+                onBorrar={() => onBorrar(tarea.id)}
+                onToggle={() => onToggle(tarea.id)}
+              />
+            ))}
+          </ul>
+        )}
+      </div>
     )
   }
 
+  // Tareas pares.
   return (
     <>
-      <div className="lista">
-        <h2>To do</h2>
-        {mostrar(pendientes, 'No pending tasks')}
-      </div>
-
-      <div className="lista">
-        <h2>Completed</h2>
-        {mostrar(hechas, 'Nothing completed yet')}
-      </div>
-
-      <div className="lista">
-        <h2>Even tasks</h2>
-        {mostrar(pares, 'No even tasks')}
-      </div>
+      {mostrar('Tasks', tareas)}
+      {/* Desactivado por ahora
+      {('Even tasks', tareas.filter((t) => t.id % 2 === 0))} */}
+      {mostrar('Completed', completadas)}
     </>
   )
 }
