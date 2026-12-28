@@ -1,15 +1,15 @@
 // App es el dueño de las tareas y de las rutas de la app.
 import { useEffect } from 'react'
 import { Routes, Route, Outlet } from 'react-router-dom'
-import { useLocalStorage } from './hooks/useLocalStorage'
+import { useTareas } from './hooks/useTareas'
 import Lista from './pages/Lista'
 import Nueva from './pages/Nueva'
 import Detalle from './pages/Detalle'
 import Editar from './pages/Editar'
 import NoEncontrado from './pages/NoEncontrado'
 import Reloj from './components/Reloj'
+import Usuarios from './pages/Usuarios'
 import './App.css'
-// import Agenda from './components/Agenda'       //El extra, la agenda de contactos.
 
 function Layout() {
   return (
@@ -21,49 +21,23 @@ function Layout() {
   )
 }
 
-// TodoViejo = la lista de tareas. 
-// Agenda = la agenda de contactos.
-function TodoViejo() {
-  const [tareas, setTareas] = useLocalStorage('pendientes', [])
-  const [completadas, setCompletadas] = useLocalStorage('completadas', [])
+// TodoApp = la lista de tareas.
+function TodoApp() {
+  // Datos, carga, error y operaciones vienen del hook.
+  const { tareas, cargando, error, agregar, borrar, toggle, editar } = useTareas()
+
+  // Filtraje de tareas pendientes y completadas.
+  const pendientes = tareas.filter((t) => !t.hecha)
+  const completadas = tareas.filter((t) => t.hecha)
 
   useEffect(() => {
     document.title =
-      tareas.length === 0 ? 'Congrats! No pending tasks' : `${tareas.length} pending tasks`
-  }, [tareas.length])
+      pendientes.length === 0 ? 'Congrats! No pending tasks' : `${pendientes.length} pending tasks`
+  }, [pendientes.length])
 
-  function agregar(datos) {
-    setTareas((prev) => [...prev, { id: Date.now(), ...datos, hecha: false }])
-  }
-
-  function borrar(id) {
-    setTareas((prev) => prev.filter((t) => t.id !== id))
-    setCompletadas((prev) => prev.filter((t) => t.id !== id))
-  }
-
-  // Mueve la tarea de una lista a la otra.
-  function toggle(id) {
-    const tarea = [...tareas, ...completadas].find((t) => t.id === id)
-    const movida = { ...tarea, hecha: !tarea.hecha }
-    borrar(id)
-    if (movida.hecha) setCompletadas((prev) => [...prev, movida])
-    else setTareas((prev) => [...prev, movida])
-  }
-
-  // Busca una tarea por id en las dos listas.
-  function buscar(id) {
-    return [...tareas, ...completadas].find((t) => String(t.id) === String(id))
-  }
-
-  // Guarda los cambios de una tarea editada sin perder en qué lista está.
-  function editar(id, datos) {
-    const original = buscar(id)
-    if (!original) return
-    const cambiada = { ...original, ...datos }
-    borrar(id)
-    if (cambiada.hecha) setCompletadas((prev) => [...prev, cambiada])
-    else setTareas((prev) => [...prev, cambiada])
-  }
+  // Pantalla.: cargando, error o datos.
+  if (cargando) return <main className="app"><p>Cargando...</p></main>
+  if (error) return <main className="app"><p>{error}</p></main>
 
   return (
     <Routes>
@@ -73,7 +47,7 @@ function TodoViejo() {
           path="/"
           element={
             <Lista
-              tareas={tareas}
+              tareas={pendientes}
               completadas={completadas}
               onBorrar={borrar}
               onToggle={toggle}
@@ -85,7 +59,7 @@ function TodoViejo() {
           path="/tareas/:id"
           element={
             <Detalle
-              tareas={tareas}
+              tareas={pendientes}
               completadas={completadas}
               onToggle={toggle}
               onBorrar={borrar}
@@ -96,9 +70,21 @@ function TodoViejo() {
           path="/tareas/:id/editar"
           element={
             <Editar
-              tareas={tareas}
+              tareas={pendientes}
               completadas={completadas}
               onEditar={editar}
+            />
+          }
+        />
+        {/* usuarios y la lista de tareas de cada uno. */}
+        <Route
+          path="/usuarios"
+          element={
+            <Usuarios
+              tareas={tareas}
+              onAgregar={agregar}
+              onToggle={toggle}
+              onBorrar={borrar}
             />
           }
         />
@@ -110,9 +96,8 @@ function TodoViejo() {
   )
 }
 
-// 
 function App() {
-  return <TodoViejo />
+  return <TodoApp />
 }
 
 export default App

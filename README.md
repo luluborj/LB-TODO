@@ -1,16 +1,52 @@
-# React + Vite
+# LB-TODO
+To-Do en React + Vite con React Router. Las tareas se guardan en una API simulada con json-server (`db.json`).
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Requisitos
 
-Currently, two official plugins are available:
+- Node.js
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Instalación
 
-## React Compiler
+```bash
+npm install
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+(En PowerShell: `npm.cmd install`)
 
-## Expanding the ESLint configuration
+## Correr la API (terminal 1)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npx json-server@0.17.4 db.json --port 3001
+```
+
+(En PowerShell: `npx.cmd json-server@0.17.4 db.json --port 3001`)
+
+- API: http://localhost:3001/tareas y http://localhost:3001/usuarios
+- Guarda los cambios en `db.json` (3 tareas y 3 usuarios de ejemplo).
+
+## Correr la app (terminal 2)
+
+```bash
+npm run dev
+```
+
+Abrir http://localhost:5173
+
+## Rutas
+
+- `/` → lista de tareas (pendientes y completadas)
+- `/tareas/nueva` → crear tarea
+- `/tareas/:id` → detalle
+- `/tareas/:id/editar` → editar
+- `/usuarios` → lista de usuarios desde la API (extra: tareas de cada usuario)
+- cualquier otra → 404
+
+## Token de prueba (opcional)
+
+En la consola del navegador (DevTools, pestaña 5173):
+
+```js
+localStorage.setItem("token", "demo")
+```
+
+Cada pedido a la API sale con `Authorization: Bearer demo` (se ve en Network). Se quita con `localStorage.removeItem("token")`.

@@ -18,15 +18,14 @@ function Detalle({ tareas, completadas, onToggle, onBorrar }) {
     }
 
     function borrarYVolver() {
-    onBorrar(tarea.id)
-    navigate('/')
+    if (onBorrar(tarea.id)) navigate('/')
     }
 
     return (
     <div className="detalle">
         <h2>Details of task</h2>
 
-        <p><strong>Task:</strong> {tarea.task}</p>
+        <p><strong>Task:</strong> {tarea.texto}</p>
         <p><strong>Priority:</strong> {tarea.prioridad || 'medium'}</p>
         <p><strong>Date:</strong> {tarea.fecha || 'no date.'}</p>
         <p>

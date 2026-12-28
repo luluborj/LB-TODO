@@ -1,6 +1,6 @@
 // Formulario reutilizable para crear o editar una tarea.
 import { useState } from 'react'
-import './NuevaTarea.css'
+import './FormTarea.css'
 
 const vacio = { texto: '', prioridad: 'media', fecha: '' }
 

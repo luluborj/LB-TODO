@@ -9,6 +9,7 @@ function Lista({ tareas, completadas, onBorrar, onToggle }) {
 
       {/* Link navega a /tareas/nueva sin recargar la página (un <a> del router) anote para no olvidarme lgmt */}
       <Link to="/tareas/nueva" className="boton-agregar enlace-boton">New task</Link>
+      <Link to="/usuarios" className="volver" style={{ marginLeft: 12 }}>Usuarios →</Link>
 
       <ListaTareas
         tareas={tareas}
