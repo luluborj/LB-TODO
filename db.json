@@ -1,61 +1,61 @@
 {
-  "tareas": [
+    "tareas": [
     {
-      "id": 1766491200000,
-      "texto": "Leer docs",
-      "prioridad": "media",
-      "fecha": "",
-      "hecha": false,
-      "usuarioId": 1
+        "id": 1766491200000,
+        "texto": "Leer docs",
+        "prioridad": "media",
+        "fecha": "",
+        "hecha": false,
+        "usuarioId": 1
     },
     {
-      "id": 1766491260000,
-      "texto": "Crear repo",
-      "prioridad": "alta",
-      "fecha": "",
-      "hecha": true,
-      "usuarioId": 1
+        "id": 1766491260000,
+        "texto": "Crear repo",
+        "prioridad": "alta",
+        "fecha": "",
+        "hecha": true,
+        "usuarioId": 1
     },
     {
-      "id": 1798461569534,
-      "texto": "be mad",
-      "prioridad": "media",
-      "fecha": "",
-      "hecha": false,
-      "usuarioId": 2
+        "id": 1798461569534,
+        "texto": "be mad",
+        "prioridad": "media",
+        "fecha": "",
+        "hecha": false,
+        "usuarioId": 2
     },
     {
-      "id": 1798476772384,
-      "texto": "study",
-      "prioridad": "alta",
-      "fecha": "2026-12-28",
-      "usuarioId": 3,
-      "hecha": true
+        "id": 1798476772384,
+        "texto": "study",
+        "prioridad": "alta",
+        "fecha": "2026-12-28",
+        "usuarioId": 3,
+        "hecha": true
     },
     {
-      "id": 1798476794687,
-      "texto": "practice alohomora",
-      "prioridad": "baja",
-      "fecha": "2026-12-29",
-      "usuarioId": 3,
-      "hecha": true
+        "id": 1798476794687,
+        "texto": "practice alohomora",
+        "prioridad": "baja",
+        "fecha": "2026-12-29",
+        "usuarioId": 3,
+        "hecha": true
     }
-  ],
-  "usuarios": [
+    ],
+    "usuarios": [
     {
-      "id": 1,
-      "nombre": "Harry",
-      "email": "harry@gmail.com"
+        "id": 1,
+        "nombre": "Harry",
+        "email": "harry@gmail.com"
     },
     {
-      "id": 2,
-      "nombre": "Ron",
-      "email": "ron@gmail.com"
+        "id": 2,
+        "nombre": "Ron",
+        "email": "ron@gmail.com"
     },
     {
-      "id": 3,
-      "nombre": "Hermione",
-      "email": "hermione@gmail.com"
+        "id": 3,
+        "nombre": "Hermione",
+        "email": "hermione@gmail.com"
     }
-  ]
+    ]
 }
