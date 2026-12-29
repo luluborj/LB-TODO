@@ -1,9 +1,10 @@
 # LB-TODO
-To-Do en React + Vite con React Router. Las tareas se guardan en una API simulada con json-server (`db.json`).
+To-Do en React + Vite con React Router. Las tareas y usuarios se guardan en una API REST hecha con Spring Boot (proyecto `todo-api`, en una carpeta al lado de este proyecto).
 
 ## Requisitos
 
 - Node.js
+- Java 21 y el proyecto `todo-api` (Spring Boot)
 
 ## Instalación
 
@@ -15,14 +16,16 @@ npm install
 
 ## Correr la API (terminal 1)
 
+En la carpeta `todo-api`:
+
 ```bash
-npx json-server@0.17.4 db.json --port 3001
+./mvnw spring-boot:run
 ```
 
-(En PowerShell: `npx.cmd json-server@0.17.4 db.json --port 3001`)
+(En PowerShell: `.\mvnw.cmd spring-boot:run`)
 
-- API: http://localhost:3001/tareas y http://localhost:3001/usuarios
-- Guarda los cambios en `db.json` (3 tareas y 3 usuarios de ejemplo).
+- API: http://localhost:8080/tareas y http://localhost:8080/usuarios
+- Las tareas y usuarios viven en memoria: si se reinicia la API, se vacían.
 
 ## Correr la app (terminal 2)
 
@@ -50,3 +53,7 @@ localStorage.setItem("token", "demo")
 ```
 
 Cada pedido a la API sale con `Authorization: Bearer demo` (se ve en Network). Se quita con `localStorage.removeItem("token")`.
+
+## Versión anterior con json-server
+
+Antes la API era simulada con json-server sobre `db.json` en el puerto 3001. Para volver a usarla, cambiar `baseURL` en `src/api/cliente.js` a `http://localhost:3001` y correr `npx json-server@0.17.4 db.json --port 3001`.
